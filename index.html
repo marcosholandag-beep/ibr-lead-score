@@ -71,7 +71,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;co
 .sc-C{background:#c98d24;color:#0b0b0c}
 .sc-D{background:#a37217;color:#0b0b0c}
 .sc-E{background:#7c5a10;color:var(--fg)}
-.sc-vazio{background:#26272a;color:var(--fg-dim);font-size:11px}
+.sc-vazio{background:#26272a;color:var(--fg-dim);font-size:10px;letter-spacing:.02em}
 .sc-sm{width:22px;height:22px;font-size:12px;border-radius:6px;margin-right:3px}
 
 .bar{height:6px;background:rgba(245,242,234,.06);border-radius:99px;overflow:hidden;margin-top:6px;min-width:70px}
@@ -79,19 +79,26 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;co
 .bar.dim > i{background:#7c5a10}
 .bar.g > i{background:var(--up)}
 
-.rule-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.rule-card .rule-letter{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:58px;letter-spacing:-.04em;line-height:.85}
-.rule-card .rule-desc{color:var(--fg-dim);font-size:14px;line-height:1.45}
+/* regra */
+.rule-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.rule-top{display:flex;align-items:baseline;gap:14px}
+.rule-card .rule-letter{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:56px;letter-spacing:-.04em;line-height:.85}
+.rule-card .rule-tag{color:var(--fg-dim);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
 .rule-A .rule-letter{color:#f5c451} .rule-B .rule-letter{color:#e5a531}
 .rule-C .rule-letter{color:#c98d24} .rule-D .rule-letter{color:#a37217}
 .rule-E .rule-letter{color:#7c5a10}
+.crit{display:flex;flex-direction:column;gap:9px}
+.crit-row{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4}
+.crit-k{color:var(--fg-more-dim);min-width:96px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding-top:2px}
+.crit-v{color:var(--fg);flex:1}
+.crit-v.any{color:var(--fg-more-dim)}
+.rule-n{color:var(--fg-dim);font-size:13px;padding-top:12px;border-top:1px solid var(--line-soft)}
 
 .callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:14px;padding:20px 22px;margin-top:22px}
 .callout .ct{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:16px;margin-bottom:8px;letter-spacing:-.02em}
 .callout p{color:var(--fg-dim);font-size:14.5px;line-height:1.55}
 .callout strong{color:var(--fg)}
 
-/* funil */
 .funnel{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:0;margin-top:6px}
 .fstep{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 22px;text-align:center}
 .fstep .fn{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:46px;letter-spacing:-.03em;line-height:1}
@@ -100,7 +107,6 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;co
 .farrow .fa-n{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px;color:var(--accent);letter-spacing:-.02em}
 .farrow .fa-l{color:var(--fg-more-dim);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-top:4px}
 
-/* matriz */
 .mtx{border-collapse:collapse;font-size:13.5px;width:auto;min-width:420px}
 .mtx th,.mtx td{padding:10px 14px;text-align:center;border:1px solid var(--line-soft)}
 .mtx th{color:var(--fg-dim);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
@@ -126,12 +132,12 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;co
   <div class="kicker">Trilha Performance · Análise de dados</div>
   <h1>Lead<br/>Score<span class="star">✳</span></h1>
   <div class="sub">
-    IBR · Ipioca Beach Residence. O que a régua de qualificação A–E realmente prevê sobre venda —
+    IBR · Ipioca Beach Residence. O que a régua de qualificação A a E realmente prevê sobre venda,
     medido em <strong style="color:var(--fg)">2.107 leads no SDR, 798 no Closer e 37 vendas fechadas</strong>.
   </div>
   <div class="periodo">
     <div class="periodo-k">Período analisado</div>
-    <div class="periodo-v">jun, 2026 → 13 ago, 2026</div>
+    <div class="periodo-v">jun, 2026 › 13 ago, 2026</div>
     <div class="periodo-d">Base: export Kommo de 13 ago 2026 · funis SDR e Closer, todas as etapas</div>
   </div>
 </header>
@@ -150,20 +156,74 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;co
     <div class="sec-title-block">
       <div class="k">A régua em vigor</div>
       <h2>Qualificado é A+B+C+D. Desqualificado é E.</h2>
-      <div class="lead">É essa a linha usada hoje para julgar a qualidade da mídia. Este documento testa uma única
-      pergunta: ela corta no lugar certo?</div>
+      <div class="lead">A classificação é definida por duas respostas do formulário de pré-triagem: quanto o lead
+      investe em férias por ano e onde costuma se hospedar. Frequência de viagem age como piso, jogando
+      direto para E.</div>
     </div>
   </div>
+
   <div class="grid grid-3">
-    <div class="rule-card rule-A"><div class="rule-letter">A</div><div class="rule-desc">Prioridade máxima. Intenção, investimento e frequência de viagem no topo da faixa.</div></div>
-    <div class="rule-card rule-B"><div class="rule-letter">B</div><div class="rule-desc">Interesse forte. Perfil aderente com uma condição parcialmente atendida.</div></div>
-    <div class="rule-card rule-C"><div class="rule-letter">C</div><div class="rule-desc">Interesse moderado. Aderência parcial nos critérios de pré-triagem.</div></div>
-    <div class="rule-card rule-D"><div class="rule-letter">D</div><div class="rule-desc">Faixa mais baixa ainda tratada como <strong style="color:var(--fg)">qualificada</strong>. Segue para reunião.</div></div>
-    <div class="rule-card rule-E"><div class="rule-letter">E</div><div class="rule-desc">Tratado como <strong style="color:var(--fg)">desqualificado</strong>. É o corte que se propõe otimizar na mídia.</div></div>
-    <div class="rule-card" style="border-style:dashed;justify-content:center">
-      <div class="rule-desc" style="font-size:13.5px">Critérios vêm do formulário de pré-triagem: experiência all-inclusive,
-      intenção de viagem, investimento anual e frequência. <strong style="color:var(--fg)">Descrições a validar com o time de vendas.</strong></div>
+
+    <div class="rule-card rule-A">
+      <div class="rule-top"><div class="rule-letter">A</div><div class="rule-tag">Prioridade máxima</div></div>
+      <div class="crit">
+        <div class="crit-row"><div class="crit-k">Investimento</div><div class="crit-v">Mais de R$ 10.000 por ano</div></div>
+        <div class="crit-row"><div class="crit-k">Hospedagem</div><div class="crit-v">Hotel ou resort</div></div>
+        <div class="crit-row"><div class="crit-k">Frequência</div><div class="crit-v any">Qualquer, desde que viaje</div></div>
+      </div>
+      <div class="rule-n">151 leads classificados no período</div>
     </div>
+
+    <div class="rule-card rule-B">
+      <div class="rule-top"><div class="rule-letter">B</div><div class="rule-tag">Interesse forte</div></div>
+      <div class="crit">
+        <div class="crit-row"><div class="crit-k">Investimento</div><div class="crit-v">Entre R$ 7.000 e R$ 10.000 por ano</div></div>
+        <div class="crit-row"><div class="crit-k">Hospedagem</div><div class="crit-v">Hotel ou resort</div></div>
+        <div class="crit-row"><div class="crit-k">Frequência</div><div class="crit-v any">Qualquer, desde que viaje</div></div>
+      </div>
+      <div class="rule-n">145 leads classificados no período</div>
+    </div>
+
+    <div class="rule-card rule-C">
+      <div class="rule-top"><div class="rule-letter">C</div><div class="rule-tag">Interesse moderado</div></div>
+      <div class="crit">
+        <div class="crit-row"><div class="crit-k">Investimento</div><div class="crit-v">R$ 7.000 por ano ou mais</div></div>
+        <div class="crit-row"><div class="crit-k">Hospedagem</div><div class="crit-v">Casa ou apartamento alugado</div></div>
+        <div class="crit-row"><div class="crit-k">Frequência</div><div class="crit-v any">Qualquer, desde que viaje</div></div>
+      </div>
+      <div class="rule-n">96 leads classificados no período</div>
+    </div>
+
+    <div class="rule-card rule-D">
+      <div class="rule-top"><div class="rule-letter">D</div><div class="rule-tag">Última faixa qualificada</div></div>
+      <div class="crit">
+        <div class="crit-row"><div class="crit-k">Investimento</div><div class="crit-v">Entre R$ 5.000 e R$ 7.000 por ano</div></div>
+        <div class="crit-row"><div class="crit-k">Hospedagem</div><div class="crit-v any">Qualquer, exceto casa de parentes</div></div>
+        <div class="crit-row"><div class="crit-k">Frequência</div><div class="crit-v any">Qualquer, desde que viaje</div></div>
+      </div>
+      <div class="rule-n">296 leads classificados no período</div>
+    </div>
+
+    <div class="rule-card rule-E">
+      <div class="rule-top"><div class="rule-letter">E</div><div class="rule-tag">Desqualificado</div></div>
+      <div class="crit">
+        <div class="crit-row"><div class="crit-k">Investimento</div><div class="crit-v">Até R$ 5.000 por ano</div></div>
+        <div class="crit-row"><div class="crit-k">Ou hospedagem</div><div class="crit-v">Casa de parentes</div></div>
+        <div class="crit-row"><div class="crit-k">Ou frequência</div><div class="crit-v">Não viaja, ou viaja só em alguns anos</div></div>
+      </div>
+      <div class="rule-n">434 leads classificados no período</div>
+    </div>
+
+    <div class="rule-card" style="border-style:dashed;justify-content:center">
+      <div class="rule-tag" style="margin-bottom:4px">Como esta régua foi obtida</div>
+      <p class="muted" style="font-size:13.5px;line-height:1.55">
+        As regras acima foram reconstruídas a partir dos próprios dados, cruzando o score atribuído
+        com as respostas do formulário nos dois funis. Aplicadas de volta à base, reproduzem
+        <strong style="color:var(--fg)">96,8% das classificações</strong> (1.086 de 1.122 leads).
+        Vale validar as exceções com o time de vendas.
+      </p>
+    </div>
+
   </div>
 </section>
 
@@ -174,7 +234,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;co
     <div class="sec-title-block">
       <div class="k">Base por funil</div>
       <h2>6 em cada 10 leads não têm score</h2>
-      <div class="lead">Distribuição de leads e score nos dois funis. O maior bloco da base não é A, B, C, D nem E —
+      <div class="lead">Distribuição de leads e score nos dois funis. O maior bloco da base não é A, B, C, D nem E:
       é o lead que nunca chegou a ser pontuado.</div>
     </div>
   </div>
@@ -190,7 +250,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;co
           <tr><td><span class="sc sc-C">C</span></td><td class="n">66</td><td class="n">3,1%</td><td class="n">7,8%</td></tr>
           <tr><td><span class="sc sc-D">D</span></td><td class="n">215</td><td class="n">10,2%</td><td class="n">25,5%</td></tr>
           <tr><td><span class="sc sc-E">E</span></td><td class="n">349</td><td class="n">16,6%</td><td class="n">41,4%</td></tr>
-          <tr><td><span class="sc sc-vazio">—</span></td><td class="n">1.265</td><td class="n">60,0%</td><td class="n">—</td></tr>
+          <tr><td><span class="sc sc-vazio">n/d</span></td><td class="n">1.265</td><td class="n">60,0%</td><td class="n">não pontuado</td></tr>
           <tr class="tot"><td>Total</td><td class="n">2.107</td><td class="n">100%</td><td class="n">842 pontuados</td></tr>
         </tbody>
       </table>
@@ -205,7 +265,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;co
           <tr><td><span class="sc sc-C">C</span></td><td class="n">31</td><td class="n">3,9%</td><td class="n">10,4%</td></tr>
           <tr><td><span class="sc sc-D">D</span></td><td class="n">88</td><td class="n">11,0%</td><td class="n">29,5%</td></tr>
           <tr><td><span class="sc sc-E">E</span></td><td class="n">90</td><td class="n">11,3%</td><td class="n">30,2%</td></tr>
-          <tr><td><span class="sc sc-vazio">—</span></td><td class="n">500</td><td class="n">62,7%</td><td class="n">—</td></tr>
+          <tr><td><span class="sc sc-vazio">n/d</span></td><td class="n">500</td><td class="n">62,7%</td><td class="n">não pontuado</td></tr>
           <tr class="tot"><td>Total</td><td class="n">798</td><td class="n">100%</td><td class="n">298 pontuados</td></tr>
         </tbody>
       </table>
@@ -213,7 +273,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;co
   </div>
 
   <div class="callout">
-    <div class="ct">O SDR filtra — só que menos do que parece</div>
+    <div class="ct">O SDR filtra, só que menos do que parece</div>
     <p>Entre os leads pontuados, o A sobe de <strong>12,2% no SDR para 17,8% no Closer</strong> e o E cai de
     <strong>41,4% para 30,2%</strong>. A triagem funciona na direção esperada. Mas a cobertura do score
     quase não melhora: <strong>60,0% da base do SDR e 62,7% da do Closer seguem sem pontuação nenhuma</strong>.
@@ -227,7 +287,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;co
     <div class="num">03</div>
     <div class="sec-title-block">
       <div class="k">Conversão entre etapas</div>
-      <h2>SDR → Closer → Venda</h2>
+      <h2>SDR › Closer › Venda</h2>
       <div class="lead">As duas passagens que definem o resultado da operação, medidas na base completa dos dois funis.</div>
     </div>
   </div>
@@ -241,8 +301,8 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;co
   </div>
 
   <div class="grid grid-3" style="margin-top:14px">
-    <div class="card"><div class="k">SDR → Closer</div><div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:38px;margin-top:8px">37,87%</div><p class="muted" style="font-size:14px;margin-top:6px">798 de 2.107 leads avançaram para o funil de fechamento.</p></div>
-    <div class="card"><div class="k">Closer → Venda</div><div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:38px;margin-top:8px">4,64%</div><p class="muted" style="font-size:14px;margin-top:6px">37 de 798 cards do Closer terminaram em Venda ganha.</p></div>
+    <div class="card"><div class="k">SDR para Closer</div><div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:38px;margin-top:8px">37,87%</div><p class="muted" style="font-size:14px;margin-top:6px">798 de 2.107 leads avançaram para o funil de fechamento.</p></div>
+    <div class="card"><div class="k">Closer para Venda</div><div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:38px;margin-top:8px">4,64%</div><p class="muted" style="font-size:14px;margin-top:6px">37 de 798 cards do Closer terminaram em Venda ganha.</p></div>
     <div class="card" style="border-color:rgba(255,95,58,.5)"><div class="k">Ponta a ponta</div><div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:38px;margin-top:8px;color:var(--accent)">1,76%</div><p class="muted" style="font-size:14px;margin-top:6px">37 vendas sobre os 2.107 leads que entraram no SDR.</p></div>
   </div>
 </section>
@@ -263,31 +323,36 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;co
     <div class="card tbl-wrap">
       <div class="k" style="margin-bottom:14px">No funil Closer</div>
       <table>
-        <thead><tr><th>Score</th><th class="n">Leads</th><th class="n">Vendas</th><th class="n">Conversão</th><th style="width:110px"></th></tr></thead>
+        <thead><tr><th>Score</th><th class="n">Leads</th><th class="n">Vendas</th><th class="n">% das vendas</th><th class="n">Conversão</th><th style="width:90px"></th></tr></thead>
         <tbody>
-          <tr><td><span class="sc sc-A">A</span></td><td class="n">53</td><td class="n">7</td><td class="n">13,21%</td><td><div class="bar"><i style="width:81.9%"></i></div></td></tr>
-          <tr><td><span class="sc sc-B">B</span></td><td class="n">36</td><td class="n">5</td><td class="n">13,89%</td><td><div class="bar"><i style="width:86.1%"></i></div></td></tr>
-          <tr class="win"><td><span class="sc sc-C">C</span></td><td class="n">31</td><td class="n">5</td><td class="n">16,13%</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
-          <tr><td><span class="sc sc-D">D</span></td><td class="n">88</td><td class="n">9</td><td class="n">10,23%</td><td><div class="bar"><i style="width:63.4%"></i></div></td></tr>
-          <tr><td><span class="sc sc-E">E</span></td><td class="n">90</td><td class="n">10</td><td class="n">11,11%</td><td><div class="bar"><i style="width:68.9%"></i></div></td></tr>
-          <tr><td><span class="sc sc-vazio">—</span></td><td class="n">500</td><td class="n">1</td><td class="n">0,20%</td><td><div class="bar dim"><i style="width:1.2%"></i></div></td></tr>
+          <tr><td><span class="sc sc-A">A</span></td><td class="n">53</td><td class="n">7</td><td class="n">18,9%</td><td class="n">13,21%</td><td><div class="bar"><i style="width:81.9%"></i></div></td></tr>
+          <tr><td><span class="sc sc-B">B</span></td><td class="n">36</td><td class="n">5</td><td class="n">13,5%</td><td class="n">13,89%</td><td><div class="bar"><i style="width:86.1%"></i></div></td></tr>
+          <tr class="win"><td><span class="sc sc-C">C</span></td><td class="n">31</td><td class="n">5</td><td class="n">13,5%</td><td class="n">16,13%</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+          <tr><td><span class="sc sc-D">D</span></td><td class="n">88</td><td class="n">9</td><td class="n">24,3%</td><td class="n">10,23%</td><td><div class="bar"><i style="width:63.4%"></i></div></td></tr>
+          <tr><td><span class="sc sc-E">E</span></td><td class="n">90</td><td class="n">10</td><td class="n">27,0%</td><td class="n">11,11%</td><td><div class="bar"><i style="width:68.9%"></i></div></td></tr>
+          <tr><td><span class="sc sc-vazio">n/d</span></td><td class="n">500</td><td class="n">1</td><td class="n">2,7%</td><td class="n">0,20%</td><td><div class="bar dim"><i style="width:1.2%"></i></div></td></tr>
+          <tr class="tot"><td>Total</td><td class="n">798</td><td class="n">37</td><td class="n">100%</td><td class="n">4,64%</td><td></td></tr>
         </tbody>
       </table>
+      <p class="muted" style="font-size:13px;margin-top:12px;line-height:1.5">
+      <strong style="color:var(--fg)">D e E somam 51,3% das vendas</strong>, as duas faixas mais baixas da régua.</p>
     </div>
     <div class="card tbl-wrap">
       <div class="k" style="margin-bottom:14px">No funil SDR</div>
       <table>
-        <thead><tr><th>Score</th><th class="n">Leads</th><th class="n">Vendas</th><th class="n">Conversão</th><th style="width:110px"></th></tr></thead>
+        <thead><tr><th>Score</th><th class="n">Leads</th><th class="n">Vendas</th><th class="n">% das vendas</th><th class="n">Conversão</th><th style="width:90px"></th></tr></thead>
         <tbody>
-          <tr><td><span class="sc sc-A">A</span></td><td class="n">103</td><td class="n">3</td><td class="n">2,91%</td><td><div class="bar"><i style="width:52.9%"></i></div></td></tr>
-          <tr class="win"><td><span class="sc sc-B">B</span></td><td class="n">109</td><td class="n">6</td><td class="n">5,50%</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
-          <tr><td><span class="sc sc-C">C</span></td><td class="n">66</td><td class="n">2</td><td class="n">3,03%</td><td><div class="bar"><i style="width:55.1%"></i></div></td></tr>
-          <tr><td><span class="sc sc-D">D</span></td><td class="n">215</td><td class="n">8</td><td class="n">3,72%</td><td><div class="bar"><i style="width:67.6%"></i></div></td></tr>
-          <tr><td><span class="sc sc-E">E</span></td><td class="n">349</td><td class="n">7</td><td class="n">2,01%</td><td><div class="bar"><i style="width:36.5%"></i></div></td></tr>
+          <tr><td><span class="sc sc-A">A</span></td><td class="n">103</td><td class="n">3</td><td class="n">11,5%</td><td class="n">2,91%</td><td><div class="bar"><i style="width:52.9%"></i></div></td></tr>
+          <tr class="win"><td><span class="sc sc-B">B</span></td><td class="n">109</td><td class="n">6</td><td class="n">23,1%</td><td class="n">5,50%</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+          <tr><td><span class="sc sc-C">C</span></td><td class="n">66</td><td class="n">2</td><td class="n">7,7%</td><td class="n">3,03%</td><td><div class="bar"><i style="width:55.1%"></i></div></td></tr>
+          <tr><td><span class="sc sc-D">D</span></td><td class="n">215</td><td class="n">8</td><td class="n">30,8%</td><td class="n">3,72%</td><td><div class="bar"><i style="width:67.6%"></i></div></td></tr>
+          <tr><td><span class="sc sc-E">E</span></td><td class="n">349</td><td class="n">7</td><td class="n">26,9%</td><td class="n">2,01%</td><td><div class="bar"><i style="width:36.5%"></i></div></td></tr>
+          <tr class="tot"><td>Total atribuído</td><td class="n">842</td><td class="n">26</td><td class="n">100%</td><td class="n">3,09%</td><td></td></tr>
         </tbody>
       </table>
       <p class="muted" style="font-size:13px;margin-top:12px;line-height:1.5">Venda atribuída ao lead do SDR por casamento
-      de telefone com o card ganho no Closer.</p>
+      de telefone com o card ganho no Closer. Das 37 vendas, 26 puderam ser atribuídas a um lead pontuado no SDR,
+      e o percentual é calculado sobre essas 26. <strong style="color:var(--fg)">D e E somam 57,7% das vendas atribuídas.</strong></p>
     </div>
   </div>
 
@@ -295,15 +360,15 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;co
     <div class="callout" style="margin-top:0">
       <div class="ct">A ordem está trocada nos dois funis</div>
       <p>No Closer, <strong>C converte mais que A e que B</strong> (16,13%), e o <strong>E converte mais que o D</strong>
-      (11,11% contra 10,23%) — sendo que o D é considerado qualificado e o E, descarte.
+      (11,11% contra 10,23%), sendo que o D é considerado qualificado e o E, descarte.
       No SDR, o <strong>B converte quase o dobro do A</strong> (5,50% contra 2,91%).
       Entre a melhor e a pior faixa há apenas <strong>1,6x</strong> de diferença.</p>
     </div>
     <div class="callout" style="margin-top:0">
-      <div class="ct">O que separa comprador de não-comprador é ter score, não qual score</div>
-      <p>Lead pontuado no Closer converte entre 10,23% e 16,13%. Lead <strong>sem score converte 0,20%</strong> —
-      1 venda em 500 cards. A distância entre <em>pontuado</em> e <em>não pontuado</em> é de
-      <strong>até 80x</strong>. A distância entre A e E é de 1,2x.
+      <div class="ct">O que separa comprador de não comprador é ter score, não qual score</div>
+      <p>Lead pontuado no Closer converte entre 10,23% e 16,13%. Lead <strong>sem score converte 0,20%</strong>,
+      1 venda em 500 cards. A distância entre pontuado e não pontuado chega a
+      <strong>80x</strong>. A distância entre A e E é de 1,2x.
       O gargalo é fazer o lead ser triado, não estreitar a entrada da mídia.</p>
     </div>
   </div>
@@ -345,7 +410,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;co
     <div class="sec-title-block">
       <div class="k">Mídia · resultado real</div>
       <h2>Campanhas que mais trazem venda</h2>
-      <div class="lead">O mesmo conjunto de campanhas, agora medido por vendas fechadas e faturamento —
+      <div class="lead">O mesmo conjunto de campanhas, agora medido por vendas fechadas e faturamento,
       não por composição de score.</div>
     </div>
   </div>
@@ -364,7 +429,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;co
         <tr><td><code>nova_ibr_conversao_out_2025</code></td><td class="n">1</td><td class="n">R$ 50.468</td><td><span class="sc sc-sm sc-C">C</span></td></tr>
         <tr><td><code>ibr_ads_google</code></td><td class="n">1</td><td class="n">R$ 34.751</td><td><span class="sc sc-sm sc-B">B</span></td></tr>
         <tr><td><code>ipioca_beach_residence_discovery</code></td><td class="n">1</td><td class="n">R$ 29.140</td><td><span class="sc sc-sm sc-A">A</span></td></tr>
-        <tr class="tot"><td>Sem campanha identificada</td><td class="n">12</td><td class="n">—</td><td class="muted" style="font-weight:400">32% das vendas sem origem rastreada</td></tr>
+        <tr class="tot"><td>Sem campanha identificada</td><td class="n">12</td><td class="n">n/d</td><td class="muted" style="font-weight:400">32% das vendas sem origem rastreada</td></tr>
       </tbody>
     </table>
   </div>
@@ -373,13 +438,10 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;co
     <div class="ct">A campanha com a pior qualidade declarada é a que mais vendeu</div>
     <p>
       <code style="color:var(--fg)">ibr_discovery_max_conv_br_01_rmkt</code> é a <strong>última colocada em % de A+B+C</strong>
-      (24,3%, seção 05) e a <strong>primeira em faturamento</strong>: 5 vendas e R$ 255.503 — das quais
+      (24,3%, seção 05) e a <strong>primeira em faturamento</strong>: 5 vendas e R$ 255.503, das quais
       <strong>4 vieram de leads score E</strong>. Na ponta oposta,
       <code style="color:var(--fg)">publico_interesses_alto_padrao</code> lidera em qualidade declarada (43,8% de A+B+C)
       e fechou 3 vendas, R$ 106.764.
-    </p>
-    <p style="margin-top:12px">
-      Uma otimização de mídia guiada pelo score cortaria primeiro a campanha que mais fatura na conta.
     </p>
   </div>
 </section>
@@ -405,7 +467,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;co
 
   <div class="grid grid-2">
     <div class="card">
-      <div class="k" style="margin-bottom:14px">Matriz de migração · SDR (linha) → Closer (coluna)</div>
+      <div class="k" style="margin-bottom:14px">Matriz de migração · SDR (linha) para Closer (coluna)</div>
       <div class="tbl-wrap">
         <table class="mtx">
           <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
@@ -418,8 +480,8 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;co
           </tbody>
         </table>
       </div>
-      <p class="muted" style="font-size:13px;margin-top:14px;line-height:1.5">Diagonal = manteve a faixa.
-      Destacado = rebaixamentos para E, o movimento mais frequente.</p>
+      <p class="muted" style="font-size:13px;margin-top:14px;line-height:1.5">Diagonal indica que a faixa foi mantida.
+      Em destaque, os rebaixamentos para E, o movimento mais frequente.</p>
     </div>
 
     <div class="card">
@@ -427,17 +489,17 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;co
       <table>
         <thead><tr><th>No SDR</th><th></th><th>No Closer</th><th class="n">Desfecho</th></tr></thead>
         <tbody>
-          <tr><td><span class="sc sc-sm sc-B">B</span></td><td class="muted">→</td><td><span class="sc sc-sm sc-E">E</span></td><td class="n">Venda</td></tr>
-          <tr><td><span class="sc sc-sm sc-B">B</span></td><td class="muted">→</td><td><span class="sc sc-sm sc-E">E</span></td><td class="n">Venda</td></tr>
-          <tr><td><span class="sc sc-sm sc-B">B</span></td><td class="muted">→</td><td><span class="sc sc-sm sc-E">E</span></td><td class="n">Venda</td></tr>
-          <tr><td><span class="sc sc-sm sc-D">D</span></td><td class="muted">→</td><td><span class="sc sc-sm sc-A">A</span></td><td class="n">Venda</td></tr>
-          <tr><td><span class="sc sc-sm sc-B">B</span></td><td class="muted">→</td><td><span class="sc sc-sm sc-A">A</span></td><td class="n">Venda</td></tr>
-          <tr><td><span class="sc sc-sm sc-A">A</span></td><td class="muted">→</td><td><span class="sc sc-sm sc-C">C</span></td><td class="n">Venda</td></tr>
-          <tr><td><span class="sc sc-sm sc-E">E</span></td><td class="muted">→</td><td><span class="sc sc-sm sc-D">D</span></td><td class="n">Venda</td></tr>
+          <tr><td><span class="sc sc-sm sc-B">B</span></td><td class="muted">›</td><td><span class="sc sc-sm sc-E">E</span></td><td class="n">Venda</td></tr>
+          <tr><td><span class="sc sc-sm sc-B">B</span></td><td class="muted">›</td><td><span class="sc sc-sm sc-E">E</span></td><td class="n">Venda</td></tr>
+          <tr><td><span class="sc sc-sm sc-B">B</span></td><td class="muted">›</td><td><span class="sc sc-sm sc-E">E</span></td><td class="n">Venda</td></tr>
+          <tr><td><span class="sc sc-sm sc-D">D</span></td><td class="muted">›</td><td><span class="sc sc-sm sc-A">A</span></td><td class="n">Venda</td></tr>
+          <tr><td><span class="sc sc-sm sc-B">B</span></td><td class="muted">›</td><td><span class="sc sc-sm sc-A">A</span></td><td class="n">Venda</td></tr>
+          <tr><td><span class="sc sc-sm sc-A">A</span></td><td class="muted">›</td><td><span class="sc sc-sm sc-C">C</span></td><td class="n">Venda</td></tr>
+          <tr><td><span class="sc sc-sm sc-E">E</span></td><td class="muted">›</td><td><span class="sc sc-sm sc-D">D</span></td><td class="n">Venda</td></tr>
         </tbody>
       </table>
       <p class="muted" style="font-size:13px;margin-top:14px;line-height:1.5">
-      Três leads foram <strong style="color:var(--fg)">rebaixados de B para E</strong> depois de entrar no funil — e compraram.
+      Três leads foram <strong style="color:var(--fg)">rebaixados de B para E</strong> depois de entrar no funil, e compraram.
       Se a mídia tivesse sido otimizada contra E, esses leads não teriam sido gerados.</p>
     </div>
   </div>
@@ -445,77 +507,18 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;co
   <div class="callout">
     <div class="ct">18 rebaixamentos contra 13 promoções</div>
     <p>Das 31 mudanças, <strong>18 foram para baixo e 13 para cima</strong>. O movimento mais comum é
-    <strong>D → E</strong> (6 casos), seguido de <strong>A → E</strong> e <strong>B → E</strong> (3 cada).
-    Ou seja: o score é reescrito depois que o lead entra no funil, e majoritariamente para pior.
-    Otimizar mídia contra um campo que muda após a entrada arrisca cortar exatamente quem depois vira venda.</p>
-  </div>
-</section>
-
-<!-- 08 -->
-<section class="sec">
-  <div class="sec-head">
-    <div class="num">08</div>
-    <div class="sec-title-block">
-      <div class="k">Qualidade do dado</div>
-      <h2>O que limita a análise hoje</h2>
-      <div class="lead">Achados da auditoria dos dois exports. Nenhum deles se resolve do lado da campanha.</div>
-    </div>
-  </div>
-  <div class="card tbl-wrap">
-    <table>
-      <thead><tr><th>Achado</th><th>Evidência</th><th>Efeito</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Score ausente na maioria da base</strong></td><td class="muted">60,0% do SDR e 62,7% do Closer sem pontuação</td><td class="muted">Decisão por score enxerga menos de 40% da operação</td></tr>
-        <tr><td><strong>UTMs vazios</strong></td><td class="muted">utm_source, utm_campaign, utm_content, utm_medium, gclid e fbclid sem preenchimento</td><td class="muted">Sem atribuição por conjunto ou criativo — só por campanha</td></tr>
-        <tr><td><strong>32% das vendas sem origem</strong></td><td class="muted">12 das 37 vendas sem campanha identificável nos dois funis</td><td class="muted">Ranking de campanha subestima quem realmente vende</td></tr>
-        <tr><td><strong>Nomenclatura inconsistente</strong></td><td class="muted">A mesma campanha aparece como <code>ibr_discovery_max_conv_br_01_rmkt</code> e <code>IBR | DISCOVERY | MAX CONV | BR | 01 | RMKT</code></td><td class="muted">Fragmenta o relatório e esconde campanhas vencedoras</td></tr>
-        <tr><td><strong>Sem chave única entre funis</strong></td><td class="muted">O casamento SDR ↔ Closer teve de ser feito por telefone; cobriu 68,4% dos cards</td><td class="muted">31,6% do Closer não é rastreável até a origem no SDR</td></tr>
-        <tr><td><strong>Score é campo único</strong></td><td class="muted">Não há histórico: o valor do SDR é sobrescrito quando o Closer repontua</td><td class="muted">A divergência só é visível comparando dois exports, como nesta seção 07</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<!-- 09 -->
-<section class="sec">
-  <div class="sec-head">
-    <div class="num">09</div>
-    <div class="sec-title-block">
-      <div class="k">Conclusão</div>
-      <h2>Otimizar mídia por score hoje é risco de cortar faturamento</h2>
-    </div>
-  </div>
-  <div class="grid grid-3">
-    <div class="card">
-      <div class="k">Achado 1</div>
-      <h3 style="margin-top:10px;font-size:19px;line-height:1.3">A régua não ordena conversão</h3>
-      <p class="muted" style="font-size:14.5px;line-height:1.55;margin-top:10px">No Closer, C converte mais que A e B, e E converte mais que D. No SDR, B converte o dobro de A. Entre melhor e pior faixa há 1,6x.</p>
-    </div>
-    <div class="card">
-      <div class="k">Achado 2</div>
-      <h3 style="margin-top:10px;font-size:19px;line-height:1.3">A pior campanha em score é a melhor em venda</h3>
-      <p class="muted" style="font-size:14.5px;line-height:1.55;margin-top:10px">O remarketing tem a menor taxa de A+B+C (24,3%) e o maior faturamento (R$ 255.503), com 4 das 5 vendas vindas de leads E.</p>
-    </div>
-    <div class="card">
-      <div class="k">Achado 3</div>
-      <h3 style="margin-top:10px;font-size:19px;line-height:1.3">O gargalo é a triagem, não a entrada</h3>
-      <p class="muted" style="font-size:14.5px;line-height:1.55;margin-top:10px">Lead pontuado converte de 10% a 16%. Lead sem score converte 0,20% — 1 em 500. É aí que está a perda, não na qualidade da mídia.</p>
-    </div>
-  </div>
-  <div class="callout">
-    <div class="ct">Próximo passo</div>
-    <p>Antes de estreitar a mídia, fechar a régua e passar a medir <strong>venda por faixa</strong>, não composição de base.
-    As duas alavancas com maior retorno esperado são <strong>aumentar a cobertura de score</strong> — hoje 40% da base —
-    e <strong>corrigir a atribuição</strong>, preenchendo UTM no CRM para permitir leitura por conjunto e criativo.</p>
+    <strong>D para E</strong> (6 casos), seguido de <strong>A para E</strong> e <strong>B para E</strong> (3 cada).
+    O score é reescrito depois que o lead entra no funil, e majoritariamente para pior.</p>
   </div>
 </section>
 
 <div class="foot">
   <strong style="color:var(--fg-dim)">IBR · Ipioca Beach Residence · Análise de Lead Score</strong><br/>
-  Fonte: exports Kommo de 13 ago 2026 — funil SDR (2.107 leads) e funil Closer (798 leads), todas as etapas.
-  Vendas = etapa "Venda ganha" (37 registros, R$ 1.749.147). Conversão por score no SDR e casamento entre funis
-  obtidos por telefone normalizado, com 68,4% de cobertura. Percentuais de A+B+C por campanha calculados
-  sobre os leads pontuados de cada campanha.<br/>
+  Fonte: exports Kommo de 13 ago 2026, funil SDR (2.107 leads) e funil Closer (798 leads), todas as etapas.
+  Vendas correspondem à etapa "Venda ganha" (37 registros, R$ 1.749.147). A conversão por score no SDR e o
+  casamento entre funis foram obtidos por telefone normalizado, com 68,4% de cobertura. Os percentuais de
+  A+B+C por campanha são calculados sobre os leads pontuados de cada campanha. As regras da seção 01 foram
+  reconstruídas a partir dos dados, com 96,8% de aderência à classificação registrada no CRM.<br/>
   Nenhum dado pessoal de lead, contato ou colaborador é exibido neste documento.
   Documento interno Trilha Performance · atualizado em 13 ago 2026.
 </div>
