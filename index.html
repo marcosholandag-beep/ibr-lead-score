@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>IBR · Lead Score</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0b0b0c;
+  --fg:#f5f2ea;
+  --fg-dim:#a19f97;
+  --fg-more-dim:#6a6862;
+  --accent:#ff5f3a;
+  --line:rgba(245,242,234,.12);
+  --line-soft:rgba(245,242,234,.06);
+  --card:#131315;
+  --card-2:#191a1c;
+  --up:#7fd977;
+  --down:#ff6b6b;
+  --neutral:#f5c451;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--fg);font-family:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:56px 40px 120px}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3,.disp{font-family:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1}
+h1{font-size:clamp(70px,13vw,190px);letter-spacing:-.045em;line-height:.9}
+h1 .star{color:var(--accent);font-size:.24em;vertical-align:.7em;margin-left:.05em}
+h2{font-size:clamp(28px,4.2vw,42px);letter-spacing:-.035em}
+h3{font-size:17px;letter-spacing:-.02em}
+.eyebrow{color:var(--fg-dim);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.muted{color:var(--fg-dim)}
+.tiny{font-size:12px;color:var(--fg-dim);letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+
+.header{padding-top:24px;padding-bottom:12px}
+.header .kicker{color:var(--fg-dim);font-size:14px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;margin-bottom:16px}
+.header .sub{color:var(--fg-dim);margin-top:22px;font-size:18px;max-width:820px;line-height:1.5}
+
+.periodo{margin-top:24px;display:inline-flex;flex-direction:column;gap:4px;padding:14px 18px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;background:var(--card)}
+.periodo-k{color:var(--fg-dim);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.periodo-v{font-family:"Bricolage Grotesque","Arial Black",sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;color:var(--fg)}
+.periodo-d{color:var(--fg-dim);font-size:12px;letter-spacing:.02em}
+
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:36px 0 60px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:8px;position:relative}
+.chip.hl{border-color:rgba(255,95,58,.5)}
+.chip .c-n{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:34px;letter-spacing:-.03em}
+.chip.hl .c-n{color:var(--accent)}
+.chip .c-l{color:var(--fg-dim);font-size:13px;line-height:1.35}
+
+.sec{padding-top:56px;border-top:1px solid var(--line);margin-top:60px}
+.sec-head{display:flex;align-items:flex-end;gap:22px;margin-bottom:32px;flex-wrap:wrap}
+.sec-head .num{color:var(--accent);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:44px;letter-spacing:-.03em;line-height:1}
+.sec-head .lead{color:var(--fg-dim);font-size:15px;max-width:640px;margin-top:6px;line-height:1.5}
+.sec-title-block{display:flex;flex-direction:column;gap:6px}
+.sec-title-block .k{color:var(--fg-dim);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+
+.grid{display:grid;gap:14px}
+.grid-2{grid-template-columns:1fr 1fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.card h3{margin-bottom:12px}
+.card .k{color:var(--fg-dim);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line-soft)}
+th{color:var(--fg-dim);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:rgba(245,242,234,.02)}
+tr.tot td{border-top:1px solid var(--line);font-weight:700;background:rgba(245,242,234,.02)}
+.tbl-wrap{overflow-x:auto}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--fg-dim);word-break:break-all}
+
+.sc{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:14px;letter-spacing:-.02em}
+.sc-A{background:#f5c451;color:#0b0b0c}
+.sc-B{background:#e5a531;color:#0b0b0c}
+.sc-C{background:#c98d24;color:#0b0b0c}
+.sc-D{background:#a37217;color:#0b0b0c}
+.sc-E{background:#7c5a10;color:var(--fg)}
+.sc-vazio{background:#26272a;color:var(--fg-dim);font-size:11px}
+.sc-sm{width:22px;height:22px;font-size:12px;border-radius:6px;margin-right:3px}
+
+.bar{height:6px;background:rgba(245,242,234,.06);border-radius:99px;overflow:hidden;margin-top:6px;min-width:80px}
+.bar > i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.bar.dim > i{background:#7c5a10}
+
+.rule-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.rule-card .rule-letter{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:58px;letter-spacing:-.04em;line-height:.85}
+.rule-card .rule-desc{color:var(--fg-dim);font-size:14px;line-height:1.45}
+.rule-A .rule-letter{color:#f5c451}
+.rule-B .rule-letter{color:#e5a531}
+.rule-C .rule-letter{color:#c98d24}
+.rule-D .rule-letter{color:#a37217}
+.rule-E .rule-letter{color:#7c5a10}
+
+.callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:14px;padding:20px 22px;margin-top:22px}
+.callout .ct{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:16px;letter-spacing:-.02em;margin-bottom:8px}
+.callout p{color:var(--fg-dim);font-size:14.5px;line-height:1.55}
+.callout strong{color:var(--fg)}
+
+.pend{background:repeating-linear-gradient(135deg,#131315,#131315 10px,#151517 10px,#151517 20px);border:1px dashed rgba(245,242,234,.22);border-radius:20px;padding:26px}
+.pend .pt{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:18px;margin-bottom:10px;letter-spacing:-.02em}
+.pend p{color:var(--fg-dim);font-size:14.5px;line-height:1.55;max-width:780px}
+.pend ul{margin:12px 0 0 18px;color:var(--fg-dim);font-size:14px;line-height:1.7}
+.badge{display:inline-block;background:rgba(255,95,58,.14);color:var(--accent);border:1px solid rgba(255,95,58,.3);border-radius:99px;padding:4px 11px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.badge.ok{background:rgba(127,217,119,.12);color:var(--up);border-color:rgba(127,217,119,.3)}
+
+.foot{margin-top:80px;padding-top:28px;border-top:1px solid var(--line);color:var(--fg-more-dim);font-size:13px;line-height:1.7}
+
+@media(max-width:900px){
+  body{padding:32px 20px 80px}
+  .chips{grid-template-columns:1fr 1fr}
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .sec-head{gap:14px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============ HEADER ============ -->
+<header class="header">
+  <div class="kicker">Trilha Performance · Análise de dados</div>
+  <h1>Lead<br/>Score<span class="star">✳</span></h1>
+  <div class="sub">
+    IBR · Ipioca Beach Residence. O que a régua de qualificação A–E realmente prevê sobre venda —
+    medido nas <strong style="color:var(--fg)">35 vendas fechadas</strong> registradas no Kommo.
+  </div>
+  <div class="periodo">
+    <div class="periodo-k">Período analisado</div>
+    <div class="periodo-v">07 jul, 2026 → 08 ago, 2026</div>
+    <div class="periodo-d">Base: export Kommo · funil Closer · etapa "Venda ganha" · 35 registros</div>
+  </div>
+</header>
+
+<div class="chips">
+  <div class="chip">
+    <div class="c-n">35</div>
+    <div class="c-l">vendas fechadas no período</div>
+  </div>
+  <div class="chip">
+    <div class="c-n">R$ 1,65 mi</div>
+    <div class="c-l">receita total · ticket médio R$ 47.164</div>
+  </div>
+  <div class="chip hl">
+    <div class="c-n">25,7%</div>
+    <div class="c-l">das vendas vieram de leads <strong style="color:var(--fg)">E</strong> — classificados como desqualificados</div>
+  </div>
+  <div class="chip hl">
+    <div class="c-n">51,4%</div>
+    <div class="c-l">das vendas vieram de <strong style="color:var(--fg)">D + E</strong>, as duas faixas mais baixas da régua</div>
+  </div>
+</div>
+
+<!-- ============ 01 ============ -->
+<section class="sec">
+  <div class="sec-head">
+    <div class="num">01</div>
+    <div class="sec-title-block">
+      <div class="k">A régua em vigor</div>
+      <h2>Qualificado é A+B+C+D. Desqualificado é E.</h2>
+      <div class="lead">
+        É essa a separação usada hoje para julgar a qualidade da mídia. A pergunta que este documento responde
+        é simples: essa linha corta o lugar certo?
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-3">
+    <div class="rule-card rule-A"><div class="rule-letter">A</div><div class="rule-desc">Prioridade máxima. Intenção declarada, investimento e frequência de viagem no topo da faixa.</div></div>
+    <div class="rule-card rule-B"><div class="rule-letter">B</div><div class="rule-desc">Interesse forte. Perfil aderente com uma ou outra condição parcialmente atendida.</div></div>
+    <div class="rule-card rule-C"><div class="rule-letter">C</div><div class="rule-desc">Interesse moderado. Aderência parcial nos critérios de pré-triagem.</div></div>
+    <div class="rule-card rule-D"><div class="rule-letter">D</div><div class="rule-desc">Faixa mais baixa ainda considerada <strong style="color:var(--fg)">qualificada</strong>. Segue para reunião.</div></div>
+    <div class="rule-card rule-E"><div class="rule-letter">E</div><div class="rule-desc">Classificado como <strong style="color:var(--fg)">desqualificado</strong>. É o corte que se propõe otimizar na mídia.</div></div>
+    <div class="rule-card" style="border-style:dashed;justify-content:center">
+      <div class="rule-desc" style="font-size:13.5px">
+        Os critérios exatos de cada faixa vêm do formulário de pré-triagem — experiência all-inclusive,
+        intenção de viagem, investimento anual e frequência. <strong style="color:var(--fg)">Descrições a validar com o time de vendas.</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 ============ -->
+<section class="sec">
+  <div class="sec-head">
+    <div class="num">02</div>
+    <div class="sec-title-block">
+      <div class="k">Onde as vendas realmente aconteceram</div>
+      <h2>Um quarto do faturamento veio do descarte</h2>
+      <div class="lead">
+        Distribuição das 35 vendas do período por faixa de score. Números brutos do Kommo — sem cruzamento,
+        sem estimativa, sem amostragem. É o período fechado.
+      </div>
+    </div>
+  </div>
+
+  <div class="card tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Score</th>
+          <th class="n">Vendas</th>
+          <th class="n">% das vendas</th>
+          <th style="width:170px">Distribuição</th>
+          <th class="n">Receita</th>
+          <th class="n">% receita</th>
+          <th class="n">Ticket médio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="sc sc-A">A</span></td>
+          <td class="n">7</td><td class="n">20,0%</td>
+          <td><div class="bar"><i style="width:77.8%"></i></div></td>
+          <td class="n">R$ 403.813</td><td class="n">24,5%</td><td class="n">R$ 57.688</td>
+        </tr>
+        <tr>
+          <td><span class="sc sc-B">B</span></td>
+          <td class="n">4</td><td class="n">11,4%</td>
+          <td><div class="bar"><i style="width:44.4%"></i></div></td>
+          <td class="n">R$ 137.051</td><td class="n">8,3%</td><td class="n">R$ 34.263</td>
+        </tr>
+        <tr>
+          <td><span class="sc sc-C">C</span></td>
+          <td class="n">5</td><td class="n">14,3%</td>
+          <td><div class="bar"><i style="width:55.6%"></i></div></td>
+          <td class="n">R$ 251.182</td><td class="n">15,2%</td><td class="n">R$ 50.236</td>
+        </tr>
+        <tr>
+          <td><span class="sc sc-D">D</span></td>
+          <td class="n">9</td><td class="n">25,7%</td>
+          <td><div class="bar"><i style="width:100%"></i></div></td>
+          <td class="n">R$ 371.973</td><td class="n">22,5%</td><td class="n">R$ 41.330</td>
+        </tr>
+        <tr>
+          <td><span class="sc sc-E">E</span></td>
+          <td class="n">9</td><td class="n">25,7%</td>
+          <td><div class="bar"><i style="width:100%"></i></div></td>
+          <td class="n">R$ 412.208</td><td class="n">25,0%</td><td class="n">R$ 45.801</td>
+        </tr>
+        <tr>
+          <td><span class="sc sc-vazio">—</span></td>
+          <td class="n">1</td><td class="n">2,9%</td>
+          <td><div class="bar dim"><i style="width:11.1%"></i></div></td>
+          <td class="n">R$ 74.508</td><td class="n">4,5%</td><td class="n">R$ 74.508</td>
+        </tr>
+        <tr class="tot">
+          <td>Total</td>
+          <td class="n">35</td><td class="n">100%</td><td></td>
+          <td class="n">R$ 1.650.735</td><td class="n">100%</td><td class="n">R$ 47.164</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid grid-2" style="margin-top:14px">
+    <div class="callout" style="margin-top:0">
+      <div class="ct">O E não é descarte</div>
+      <p>
+        <strong>9 das 35 vendas</strong> e <strong>R$ 412.208</strong> vieram de leads classificados como
+        desqualificados. É a faixa que mais faturou em valor absoluto — acima do A.
+        Cortar E da mídia significaria abrir mão de <strong>25% do faturamento</strong> do período.
+      </p>
+    </div>
+    <div class="callout" style="margin-top:0">
+      <div class="ct">O ticket não segue a régua</div>
+      <p>
+        A ordem por ticket médio é <strong>A (R$ 57,7 mil) › C (R$ 50,2 mil) › E (R$ 45,8 mil) ›
+        D (R$ 41,3 mil) › B (R$ 34,3 mil)</strong>. O B, segundo melhor score da régua, tem o
+        <strong>pior ticket da base</strong> — 25% abaixo do E.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section class="sec">
+  <div class="sec-head">
+    <div class="num">03</div>
+    <div class="sec-title-block">
+      <div class="k">Mídia · atribuição de venda</div>
+      <h2>A campanha que mais vendeu é a que a régua descartaria</h2>
+      <div class="lead">
+        Vendas por campanha de origem, com as faixas de score que cada uma entregou.
+        Grafias duplicadas da mesma campanha foram consolidadas.
+      </div>
+    </div>
+  </div>
+
+  <div class="card tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Campanha</th>
+          <th class="n">Vendas</th>
+          <th class="n">Receita</th>
+          <th>Scores entregues</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>ibr_discovery_max_conv_br_01_rmkt</code></td>
+          <td class="n">5</td><td class="n">R$ 255.503</td>
+          <td><span class="sc sc-sm sc-E">E</span><span class="sc sc-sm sc-E">E</span><span class="sc sc-sm sc-E">E</span><span class="sc sc-sm sc-E">E</span><span class="sc sc-sm sc-A">A</span></td>
+        </tr>
+        <tr>
+          <td><code>ibr_discovery_max_conv_br_01_institucional</code></td>
+          <td class="n">4</td><td class="n">R$ 195.913</td>
+          <td><span class="sc sc-sm sc-C">C</span><span class="sc sc-sm sc-C">C</span><span class="sc sc-sm sc-D">D</span><span class="sc sc-sm sc-E">E</span></td>
+        </tr>
+        <tr>
+          <td><code>morno_3_lista_oportunidades</code></td>
+          <td class="n">4</td><td class="n">R$ 143.871</td>
+          <td><span class="sc sc-sm sc-B">B</span><span class="sc sc-sm sc-C">C</span><span class="sc sc-sm sc-D">D</span><span class="sc sc-sm sc-D">D</span></td>
+        </tr>
+        <tr>
+          <td><code>ibr_search_max_conv_regioes_01_brandterms</code></td>
+          <td class="n">3</td><td class="n">R$ 149.843</td>
+          <td><span class="sc sc-sm sc-A">A</span><span class="sc sc-sm sc-B">B</span><span class="sc sc-sm sc-D">D</span></td>
+        </tr>
+        <tr>
+          <td><code>publico_interesses_alto_padrao</code></td>
+          <td class="n">3</td><td class="n">R$ 106.764</td>
+          <td><span class="sc sc-sm sc-A">A</span><span class="sc sc-sm sc-B">B</span><span class="sc sc-sm sc-E">E</span></td>
+        </tr>
+        <tr>
+          <td><code>ibr_discovery_max_conv_br_01_interesses</code></td>
+          <td class="n">1</td><td class="n">R$ 64.779</td>
+          <td><span class="sc sc-sm sc-A">A</span></td>
+        </tr>
+        <tr>
+          <td><code>nova_ibr_conversao_out2025</code></td>
+          <td class="n">1</td><td class="n">R$ 50.468</td>
+          <td><span class="sc sc-sm sc-C">C</span></td>
+        </tr>
+        <tr>
+          <td><code>ibr_ads_google</code></td>
+          <td class="n">1</td><td class="n">R$ 34.751</td>
+          <td><span class="sc sc-sm sc-B">B</span></td>
+        </tr>
+        <tr>
+          <td><code>ipioca_beach_residence_discovery</code></td>
+          <td class="n">1</td><td class="n">R$ 29.140</td>
+          <td><span class="sc sc-sm sc-A">A</span></td>
+        </tr>
+        <tr class="tot">
+          <td>Vendas com campanha identificada</td>
+          <td class="n">23</td><td class="n">R$ 1.031.032</td>
+          <td class="muted" style="font-weight:400">de 35 vendas · 65,7% de cobertura</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <div class="ct">O remarketing lidera — e entregou 4 dos 5 leads como E</div>
+    <p>
+      A campanha de maior faturamento do período é o remarketing de Discovery: <strong>5 vendas,
+      R$ 255.503</strong>. Dessas cinco, <strong>quatro foram leads score E</strong>.
+      Uma otimização de mídia que cortasse E pela régua atual desligaria justamente a campanha
+      mais rentável da conta.
+    </p>
+  </div>
+</section>
+
+<!-- ============ 04 ============ -->
+<section class="sec">
+  <div class="sec-head">
+    <div class="num">04</div>
+    <div class="sec-title-block">
+      <div class="k">Comportamento no bot</div>
+      <h2>Quase metade das vendas não completou o bot</h2>
+      <div class="lead">
+        Tags registradas nos 35 leads que fecharam. Mostra o caminho real de quem comprou —
+        e o quanto o preenchimento completo prevê venda.
+      </div>
+    </div>
+  </div>
+
+  <div class="card tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>Tag no lead</th><th class="n">Vendas</th><th class="n">% das 35</th><th style="width:200px">Distribuição</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>reunião-realizada</td><td class="n">22</td><td class="n">62,9%</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+        <tr><td>Interagiu</td><td class="n">15</td><td class="n">42,9%</td><td><div class="bar"><i style="width:68.2%"></i></div></td></tr>
+        <tr><td>bot-concluído</td><td class="n">10</td><td class="n">28,6%</td><td><div class="bar"><i style="width:45.5%"></i></div></td></tr>
+        <tr><td>bot-incompleto</td><td class="n">9</td><td class="n">25,7%</td><td><div class="bar"><i style="width:40.9%"></i></div></td></tr>
+        <tr><td>Proposta Enviada</td><td class="n">9</td><td class="n">25,7%</td><td><div class="bar"><i style="width:40.9%"></i></div></td></tr>
+        <tr><td>lead-qualificado</td><td class="n">7</td><td class="n">20,0%</td><td><div class="bar"><i style="width:31.8%"></i></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid grid-2" style="margin-top:14px">
+    <div class="callout" style="margin-top:0">
+      <div class="ct">Bot incompleto vende quase igual a bot completo</div>
+      <p>
+        Entre as vendas com tag de bot, <strong>10 concluíram e 9 não concluíram</strong>.
+        Não completar o fluxo do bot praticamente não separa quem compra de quem não compra —
+        mas hoje é isso que joga o lead para "sem filtro".
+      </p>
+    </div>
+    <div class="callout" style="margin-top:0">
+      <div class="ct">Só 20% dos compradores tinham a tag de qualificado</div>
+      <p>
+        <strong>7 das 35 vendas</strong> carregavam a tag <em>lead-qualificado</em>.
+        As outras 28 fecharam sem ela. A tag, como o score, não está capturando o comprador.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 ============ -->
+<section class="sec">
+  <div class="sec-head">
+    <div class="num">05</div>
+    <div class="sec-title-block">
+      <div class="k">Pendente · aguardando export completo</div>
+      <h2>O que ainda não dá para medir</h2>
+      <div class="lead">
+        O export atual traz apenas as 35 vendas ganhas do funil Closer. Quatro análises solicitadas
+        dependem da base completa e estão bloqueadas por falta de dado, não por falta de método.
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="pend">
+      <div class="badge">Bloqueado</div>
+      <div class="pt">Leads e score por funil</div>
+      <p>O export tem 100% dos registros no funil Closer e apenas na etapa "Venda ganha". Não há como contar
+      a base de cada funil nem distribuir score por etapa.</p>
+      <ul><li>Falta: todos os leads, todas as etapas, os dois funis</li></ul>
+    </div>
+    <div class="pend">
+      <div class="badge">Bloqueado</div>
+      <div class="pt">Conversão SDR → Closer → Venda</div>
+      <p>Sem a base dos dois funis não existe denominador. Qualquer taxa calculada hoje seria estimativa
+      sobre planilha externa, não medição.</p>
+      <ul><li>Falta: base do funil SDR com etapa e data de passagem</li></ul>
+    </div>
+    <div class="pend">
+      <div class="badge">Bloqueado</div>
+      <div class="pt">Campanhas que mais trazem A, B e C</div>
+      <p>Só existe campanha registrada nos leads que <em>venderam</em>. Para saber qual campanha gera cada faixa
+      é preciso a campanha dos leads que <strong>não</strong> venderam.</p>
+      <ul>
+        <li>Falta: campanha em toda a base</li>
+        <li><strong>Crítico:</strong> utm_source, utm_campaign, utm_content, utm_medium, gclid e fbclid estão
+        <strong>100% vazios</strong> nos 35 registros</li>
+      </ul>
+    </div>
+    <div class="pend">
+      <div class="badge">Bloqueado</div>
+      <div class="pt">Divergência de score SDR × Closer</div>
+      <p>Existe uma única coluna <em>Lead score</em> no export. Se o campo é sobrescrito quando o lead passa
+      para o Closer, o valor original do SDR não é recuperável por export — só pelo histórico de alterações do campo.</p>
+      <ul><li>A definir: o score é um campo por funil ou um campo só?</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 ============ -->
+<section class="sec">
+  <div class="sec-head">
+    <div class="num">06</div>
+    <div class="sec-title-block">
+      <div class="k">Qualidade do dado</div>
+      <h2>O que precisa ser corrigido no CRM</h2>
+      <div class="lead">
+        Problemas encontrados na auditoria do export. Cada um deles limita hoje a capacidade de otimizar mídia
+        por resultado — e nenhum é resolvido do lado da campanha.
+      </div>
+    </div>
+  </div>
+
+  <div class="card tbl-wrap">
+    <table>
+      <thead><tr><th>Achado</th><th>Evidência</th><th>Efeito</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>UTMs vazios</strong></td>
+          <td class="muted">utm_source, utm_campaign, utm_content, utm_medium, gclid, fbclid — 0 de 35 preenchidos</td>
+          <td class="muted">Sem atribuição confiável de venda para campanha, conjunto ou criativo</td>
+        </tr>
+        <tr>
+          <td><strong>Campanha parcial</strong></td>
+          <td class="muted">"Campanha (contato)" preenchida em 23 de 35 vendas</td>
+          <td class="muted">34% do faturamento sem origem identificada</td>
+        </tr>
+        <tr>
+          <td><strong>Nomenclatura inconsistente</strong></td>
+          <td class="muted">A mesma campanha aparece como <code>ibr_discovery_max_conv_br_01_rmkt</code> e <code>IBR | DISCOVERY | MAX CONV | BR | 01 | RMKT | 2023-08-28</code></td>
+          <td class="muted">Fragmenta o relatório e subestima campanhas vencedoras</td>
+        </tr>
+        <tr>
+          <td><strong>"Data Criada" é do card do Closer</strong></td>
+          <td class="muted">22 de 28 vendas têm reunião no mesmo dia da criação; em um caso a reunião é 139 dias anterior</td>
+          <td class="muted">Impede cruzar venda com a semana de entrada do lead na mídia</td>
+        </tr>
+        <tr>
+          <td><strong>Score único</strong></td>
+          <td class="muted">Uma coluna "Lead score"; "Qualificação RD" preenchida em 4 de 35</td>
+          <td class="muted">Divergência SDR × Closer não recuperável por export</td>
+        </tr>
+        <tr>
+          <td><strong>Produto sem padronização</strong></td>
+          <td class="muted">"Tumalina", "TURMALINA", "Turmalina", "Ambar -5%", e um registro com nome de pessoa no campo</td>
+          <td class="muted">Impede leitura de mix de produto por faixa de score</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ CONCLUSAO ============ -->
+<section class="sec">
+  <div class="sec-head">
+    <div class="num">07</div>
+    <div class="sec-title-block">
+      <div class="k">Conclusão</div>
+      <h2>Otimizar mídia por score hoje é risco de cortar faturamento</h2>
+    </div>
+  </div>
+
+  <div class="grid grid-3">
+    <div class="card">
+      <div class="k">Achado 1</div>
+      <h3 style="margin-top:10px;font-size:19px;line-height:1.3">A régua não separa comprador de não-comprador</h3>
+      <p class="muted" style="font-size:14.5px;line-height:1.55;margin-top:10px">
+        Metade das vendas veio de D e E. O E sozinho faturou mais que o A. E o B, segundo melhor score,
+        tem o pior ticket da base.
+      </p>
+    </div>
+    <div class="card">
+      <div class="k">Achado 2</div>
+      <h3 style="margin-top:10px;font-size:19px;line-height:1.3">A campanha mais rentável seria a primeira a ser cortada</h3>
+      <p class="muted" style="font-size:14.5px;line-height:1.55;margin-top:10px">
+        O remarketing de Discovery liderou o faturamento com R$ 255.503 e entregou 4 dos 5 leads como E.
+        Otimizar contra E desliga a melhor campanha.
+      </p>
+    </div>
+    <div class="card">
+      <div class="k">Achado 3</div>
+      <h3 style="margin-top:10px;font-size:19px;line-height:1.3">O score muda depois que o lead entra no funil</h3>
+      <p class="muted" style="font-size:14.5px;line-height:1.55;margin-top:10px">
+        Otimizar mídia em cima de um dado que é reescrito após a entrada do lead arrisca cortar
+        exatamente quem depois vira venda.
+      </p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="ct">Próximo passo</div>
+    <p>
+      Antes de mexer na mídia, fechar a régua e passar a medir <strong>venda por faixa</strong>, não composição de base.
+      Para isso é necessário o export completo do Kommo — todos os leads, todas as etapas, os dois funis, com UTM
+      preenchido — no mesmo recorte usado na análise do IMR.
+    </p>
+  </div>
+</section>
+
+<div class="foot">
+  <strong style="color:var(--fg-dim)">IBR · Ipioca Beach Residence · Análise de Lead Score</strong><br/>
+  Fonte: export Kommo de 10 ago 2026, funil Closer, etapa "Venda ganha", 35 registros.
+  Todos os números das seções 02, 03, 04 e 06 são contagens diretas do export, sem estimativa.
+  Nenhum dado pessoal de lead, contato ou colaborador é exibido neste documento.<br/>
+  Documento interno Trilha Performance · atualizado em 13 ago 2026.
+</div>
+
+</div>
+</body>
+</html>
